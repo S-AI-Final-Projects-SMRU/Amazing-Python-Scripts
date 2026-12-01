@@ -1,0 +1,21 @@
+Baseline
+Ran 5 tests in 0.006s
+OK
+input='2' expected labels=['stone', 'paper', 'scissors'] actual labels=['stone', 'paper', 'scissors']
+inputs=['stone', '1'] expected=1 actual=1; expected messages=['Invalid input. Please enter a valid integer.'] actual messages=['Invalid input. Please enter a valid integer.']
+inputs=['2'] expected=2 actual=2; expected messages=[] actual messages=[]
+inputs=['1'] expected=1 actual=1; expected messages=[] actual messages=[]
+inputs=['4', '4', '3'] expected=3 actual=3; expected messages=['Invalid input. Please enter a number between 1 and 3.', 'Invalid input. Please enter a number between 1 and 3.'] actual messages=['Invalid input. Please enter a number between 1 and 3.', 'Invalid input. Please enter a number between 1 and 3.']
+
+After adding the contract docstring
+Ran 5 tests in 0.005s
+OK
+input='2' expected labels=['stone', 'paper', 'scissors'] actual labels=['stone', 'paper', 'scissors']
+inputs=['stone', '1'] expected=1 actual=1; expected messages=['Invalid input. Please enter a valid integer.'] actual messages=['Invalid input. Please enter a valid integer.']
+inputs=['2'] expected=2 actual=2; expected messages=[] actual messages=[]
+inputs=['1'] expected=1 actual=1; expected messages=[] actual messages=[]
+inputs=['4', '4', '3'] expected=3 actual=3; expected messages=['Invalid input. Please enter a number between 1 and 3.', 'Invalid input. Please enter a number between 1 and 3.'] actual messages=['Invalid input. Please enter a number between 1 and 3.', 'Invalid input. Please enter a number between 1 and 3.']
+
+Command: python3 work/R29-T001/check.py
+Focused suite: python3 -B -m unittest discover -s Stone-Paper-Scissors-Game -p test_get_user_input.py -v
+Runtime: CPython 3.15.2 (standard-library unittest)
