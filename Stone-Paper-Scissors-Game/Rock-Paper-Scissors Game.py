@@ -2,6 +2,7 @@ import random
 
 
 def get_user_input():
+    """Read terminal input until it parses to an integer choice from 1 to 3."""
     while True:
         try:
             ip = int(
