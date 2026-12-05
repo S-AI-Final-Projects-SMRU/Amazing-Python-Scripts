@@ -18,6 +18,13 @@ class myScraper:
         self.player = player
 
     def get_club_details(self, sections, level=0):
+        """Print matching top-level titles and their ordered page outline.
+
+        Top-level titles are printed only if they contain "Club career".
+        Child and grandchild titles are visited in page order even under
+        other top-level headings. For example, Club career > Lyon > Loan
+        prints those three titles on separate lines and returns None.
+        """
         for s in sections:
             if 'Club career' in s.title:
                 print(s.title)

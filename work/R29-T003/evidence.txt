@@ -1,0 +1,113 @@
+CPython 3.15.2 in a virtual environment (standard-library unittest).
+Command: python3 work/R29-T003/check.py
+One unittest, 20 named fixture cases, 2 fresh evaluations per case.
+Empty page is the smallest outline. Club career > Lyon > Loan is an ordinary outline.
+Wikipedia and BeautifulSoup are mocked. No mismatches found.
+
+Baseline
+Football-Player-Club-Info/main.py baseline lines
+11–18: look up a player page and parse its HTML.
+20–23: accept section lists and print matching top-level titles.
+24–32: walk ordered child and grandchild sections.
+34–35: execute passes the page sections to get_club_details and returns None.
+Command: python3 -B -u -m unittest discover -s Football-Player-Club-Info -p test_main.py -v
+test_execute_matches_reference (test_main.ScraperReferenceTests.test_execute_matches_reference) ... empty page: input=(), expected='', actual='', return=None
+empty page: input=(), expected='', actual='', return=None
+single career heading: input=(('Club career', ()),), expected='Club career\n', actual='Club career\n', return=None
+single career heading: input=(('Club career', ()),), expected='Club career\n', actual='Club career\n', return=None
+unrelated heading: input=(('Early life', ()),), expected='', actual='', return=None
+unrelated heading: input=(('Early life', ()),), expected='', actual='', return=None
+case mismatch: input=(('club career', ()),), expected='', actual='', return=None
+case mismatch: input=(('club career', ()),), expected='', actual='', return=None
+title with suffix: input=(('Club career and loans', ()),), expected='Club career and loans\n', actual='Club career and loans\n', return=None
+title with suffix: input=(('Club career and loans', ()),), expected='Club career and loans\n', actual='Club career and loans\n', return=None
+title with prefix: input=(('Senior Club career', ()),), expected='Senior Club career\n', actual='Senior Club career\n', return=None
+title with prefix: input=(('Senior Club career', ()),), expected='Senior Club career\n', actual='Senior Club career\n', return=None
+one club: input=(('Club career', (('Arsenal', ()),)),), expected='Club career\nArsenal\n', actual='Club career\nArsenal\n', return=None
+one club: input=(('Club career', (('Arsenal', ()),)),), expected='Club career\nArsenal\n', actual='Club career\nArsenal\n', return=None
+two clubs: input=(('Club career', (('Lyon', ()), ('Roma', ()))),), expected='Club career\nLyon\nRoma\n', actual='Club career\nLyon\nRoma\n', return=None
+two clubs: input=(('Club career', (('Lyon', ()), ('Roma', ()))),), expected='Club career\nLyon\nRoma\n', actual='Club career\nLyon\nRoma\n', return=None
+club order reversed: input=(('Club career', (('Roma', ()), ('Lyon', ()))),), expected='Club career\nRoma\nLyon\n', actual='Club career\nRoma\nLyon\n', return=None
+club order reversed: input=(('Club career', (('Roma', ()), ('Lyon', ()))),), expected='Club career\nRoma\nLyon\n', actual='Club career\nRoma\nLyon\n', return=None
+duplicate clubs: input=(('Club career', (('Lyon', ()), ('Lyon', ()))),), expected='Club career\nLyon\nLyon\n', actual='Club career\nLyon\nLyon\n', return=None
+duplicate clubs: input=(('Club career', (('Lyon', ()), ('Lyon', ()))),), expected='Club career\nLyon\nLyon\n', actual='Club career\nLyon\nLyon\n', return=None
+club and loan: input=(('Club career', (('Lyon', (('Loan', ()),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+club and loan: input=(('Club career', (('Lyon', (('Loan', ()),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+two loan entries: input=(('Club career', (('Lyon', (('Loan A', ()), ('Loan B', ()))),)),), expected='Club career\nLyon\nLoan A\nLoan B\n', actual='Club career\nLyon\nLoan A\nLoan B\n', return=None
+two loan entries: input=(('Club career', (('Lyon', (('Loan A', ()), ('Loan B', ()))),)),), expected='Club career\nLyon\nLoan A\nLoan B\n', actual='Club career\nLyon\nLoan A\nLoan B\n', return=None
+depth limit: input=(('Club career', (('Lyon', (('Loan', (('Season', ()),)),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+depth limit: input=(('Club career', (('Lyon', (('Loan', (('Season', ()),)),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+noncareer child: input=(('International career', (('Under 21', ()),)),), expected='Under 21\n', actual='Under 21\n', return=None
+noncareer child: input=(('International career', (('Under 21', ()),)),), expected='Under 21\n', actual='Under 21\n', return=None
+noncareer grandchild: input=(('Early life', (('Youth', (('Academy', ()),)),)),), expected='Youth\nAcademy\n', actual='Youth\nAcademy\n', return=None
+noncareer grandchild: input=(('Early life', (('Youth', (('Academy', ()),)),)),), expected='Youth\nAcademy\n', actual='Youth\nAcademy\n', return=None
+career before other heading: input=(('Club career', ()), ('Honours', ())), expected='Club career\n', actual='Club career\n', return=None
+career before other heading: input=(('Club career', ()), ('Honours', ())), expected='Club career\n', actual='Club career\n', return=None
+other heading before career: input=(('Honours', ()), ('Club career', ())), expected='Club career\n', actual='Club career\n', return=None
+other heading before career: input=(('Honours', ()), ('Club career', ())), expected='Club career\n', actual='Club career\n', return=None
+multiple career headings: input=(('Club career', ()), ('Club career as manager', ())), expected='Club career\nClub career as manager\n', actual='Club career\nClub career as manager\n', return=None
+multiple career headings: input=(('Club career', ()), ('Club career as manager', ())), expected='Club career\nClub career as manager\n', actual='Club career\nClub career as manager\n', return=None
+empty child title: input=(('Club career', (('', ()),)),), expected='Club career\n\n', actual='Club career\n\n', return=None
+empty child title: input=(('Club career', (('', ()),)),), expected='Club career\n\n', actual='Club career\n\n', return=None
+career beside noncareer subtree: input=(('Early life', (('Youth', ()),)), ('Club career', (('Roma', ()),))), expected='Youth\nClub career\nRoma\n', actual='Youth\nClub career\nRoma\n', return=None
+career beside noncareer subtree: input=(('Early life', (('Youth', ()),)), ('Club career', (('Roma', ()),))), expected='Youth\nClub career\nRoma\n', actual='Youth\nClub career\nRoma\n', return=None
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.374s
+
+OK
+
+After documentation
+Football-Player-Club-Info/main.py baseline lines
+11–18: look up a player page and parse its HTML.
+20–23: accept section lists and print matching top-level titles.
+24–32: walk ordered child and grandchild sections.
+34–35: execute passes the page sections to get_club_details and returns None.
+Command: python3 -B -u -m unittest discover -s Football-Player-Club-Info -p test_main.py -v
+test_execute_matches_reference (test_main.ScraperReferenceTests.test_execute_matches_reference) ... empty page: input=(), expected='', actual='', return=None
+empty page: input=(), expected='', actual='', return=None
+single career heading: input=(('Club career', ()),), expected='Club career\n', actual='Club career\n', return=None
+single career heading: input=(('Club career', ()),), expected='Club career\n', actual='Club career\n', return=None
+unrelated heading: input=(('Early life', ()),), expected='', actual='', return=None
+unrelated heading: input=(('Early life', ()),), expected='', actual='', return=None
+case mismatch: input=(('club career', ()),), expected='', actual='', return=None
+case mismatch: input=(('club career', ()),), expected='', actual='', return=None
+title with suffix: input=(('Club career and loans', ()),), expected='Club career and loans\n', actual='Club career and loans\n', return=None
+title with suffix: input=(('Club career and loans', ()),), expected='Club career and loans\n', actual='Club career and loans\n', return=None
+title with prefix: input=(('Senior Club career', ()),), expected='Senior Club career\n', actual='Senior Club career\n', return=None
+title with prefix: input=(('Senior Club career', ()),), expected='Senior Club career\n', actual='Senior Club career\n', return=None
+one club: input=(('Club career', (('Arsenal', ()),)),), expected='Club career\nArsenal\n', actual='Club career\nArsenal\n', return=None
+one club: input=(('Club career', (('Arsenal', ()),)),), expected='Club career\nArsenal\n', actual='Club career\nArsenal\n', return=None
+two clubs: input=(('Club career', (('Lyon', ()), ('Roma', ()))),), expected='Club career\nLyon\nRoma\n', actual='Club career\nLyon\nRoma\n', return=None
+two clubs: input=(('Club career', (('Lyon', ()), ('Roma', ()))),), expected='Club career\nLyon\nRoma\n', actual='Club career\nLyon\nRoma\n', return=None
+club order reversed: input=(('Club career', (('Roma', ()), ('Lyon', ()))),), expected='Club career\nRoma\nLyon\n', actual='Club career\nRoma\nLyon\n', return=None
+club order reversed: input=(('Club career', (('Roma', ()), ('Lyon', ()))),), expected='Club career\nRoma\nLyon\n', actual='Club career\nRoma\nLyon\n', return=None
+duplicate clubs: input=(('Club career', (('Lyon', ()), ('Lyon', ()))),), expected='Club career\nLyon\nLyon\n', actual='Club career\nLyon\nLyon\n', return=None
+duplicate clubs: input=(('Club career', (('Lyon', ()), ('Lyon', ()))),), expected='Club career\nLyon\nLyon\n', actual='Club career\nLyon\nLyon\n', return=None
+club and loan: input=(('Club career', (('Lyon', (('Loan', ()),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+club and loan: input=(('Club career', (('Lyon', (('Loan', ()),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+two loan entries: input=(('Club career', (('Lyon', (('Loan A', ()), ('Loan B', ()))),)),), expected='Club career\nLyon\nLoan A\nLoan B\n', actual='Club career\nLyon\nLoan A\nLoan B\n', return=None
+two loan entries: input=(('Club career', (('Lyon', (('Loan A', ()), ('Loan B', ()))),)),), expected='Club career\nLyon\nLoan A\nLoan B\n', actual='Club career\nLyon\nLoan A\nLoan B\n', return=None
+depth limit: input=(('Club career', (('Lyon', (('Loan', (('Season', ()),)),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+depth limit: input=(('Club career', (('Lyon', (('Loan', (('Season', ()),)),)),)),), expected='Club career\nLyon\nLoan\n', actual='Club career\nLyon\nLoan\n', return=None
+noncareer child: input=(('International career', (('Under 21', ()),)),), expected='Under 21\n', actual='Under 21\n', return=None
+noncareer child: input=(('International career', (('Under 21', ()),)),), expected='Under 21\n', actual='Under 21\n', return=None
+noncareer grandchild: input=(('Early life', (('Youth', (('Academy', ()),)),)),), expected='Youth\nAcademy\n', actual='Youth\nAcademy\n', return=None
+noncareer grandchild: input=(('Early life', (('Youth', (('Academy', ()),)),)),), expected='Youth\nAcademy\n', actual='Youth\nAcademy\n', return=None
+career before other heading: input=(('Club career', ()), ('Honours', ())), expected='Club career\n', actual='Club career\n', return=None
+career before other heading: input=(('Club career', ()), ('Honours', ())), expected='Club career\n', actual='Club career\n', return=None
+other heading before career: input=(('Honours', ()), ('Club career', ())), expected='Club career\n', actual='Club career\n', return=None
+other heading before career: input=(('Honours', ()), ('Club career', ())), expected='Club career\n', actual='Club career\n', return=None
+multiple career headings: input=(('Club career', ()), ('Club career as manager', ())), expected='Club career\nClub career as manager\n', actual='Club career\nClub career as manager\n', return=None
+multiple career headings: input=(('Club career', ()), ('Club career as manager', ())), expected='Club career\nClub career as manager\n', actual='Club career\nClub career as manager\n', return=None
+empty child title: input=(('Club career', (('', ()),)),), expected='Club career\n\n', actual='Club career\n\n', return=None
+empty child title: input=(('Club career', (('', ()),)),), expected='Club career\n\n', actual='Club career\n\n', return=None
+career beside noncareer subtree: input=(('Early life', (('Youth', ()),)), ('Club career', (('Roma', ()),))), expected='Youth\nClub career\nRoma\n', actual='Youth\nClub career\nRoma\n', return=None
+career beside noncareer subtree: input=(('Early life', (('Youth', ()),)), ('Club career', (('Roma', ()),))), expected='Youth\nClub career\nRoma\n', actual='Youth\nClub career\nRoma\n', return=None
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.396s
+
+OK
