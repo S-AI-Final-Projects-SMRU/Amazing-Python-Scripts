@@ -1,0 +1,49 @@
+Python 3.15.2
+
+Command: python3 work/R29-T002/check.py (virtual environment, standard-library unittest)
+
+Baseline before documentation
+Pdf2Video_Converter/script.py (baseline line numbers)
+Line 15: forwards the input path at 500 DPI and propagates conversion errors.
+Lines 17–28: number rendered pages from 1.
+Lines 30–37: an empty result starts as an empty string; concatenate OCR in order.
+Lines 39–47: remove hyphen-newline pairs and temporary images, then return text.
+Command: python3 -B -u -m unittest discover -s Pdf2Video_Converter -p test_pdf2text.py -v
+test_empty_ocr_on_one_page (test_pdf2text.Pdf2TextTests.test_empty_ocr_on_one_page) ... 'blank.pdf': expected=''; actual=''
+ok
+test_multiple_pages_preserve_order_and_join_split_words (test_pdf2text.Pdf2TextTests.test_multiple_pages_preserve_order_and_join_split_words) ... 'chapter.pdf': expected='Argument.\n'; actual='Argument.\n'
+ok
+test_one_page (test_pdf2text.Pdf2TextTests.test_one_page) ... 'single.pdf': expected='Hello'; actual='Hello'
+ok
+test_renderer_failure_is_propagated_before_any_page_io (test_pdf2text.Pdf2TextTests.test_renderer_failure_is_propagated_before_any_page_io) ... 'missing.pdf': expected=OSError('missing.pdf'); actual=OSError('missing.pdf')
+ok
+test_renderer_returning_no_pages (test_pdf2text.Pdf2TextTests.test_renderer_returning_no_pages) ... 'no-pages.pdf': expected=''; actual=''
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
+
+After documentation
+Pdf2Video_Converter/script.py (baseline line numbers)
+Line 15: forwards the input path at 500 DPI and propagates conversion errors.
+Lines 17–28: number rendered pages from 1.
+Lines 30–37: an empty result starts as an empty string; concatenate OCR in order.
+Lines 39–47: remove hyphen-newline pairs and temporary images, then return text.
+Command: python3 -B -u -m unittest discover -s Pdf2Video_Converter -p test_pdf2text.py -v
+test_empty_ocr_on_one_page (test_pdf2text.Pdf2TextTests.test_empty_ocr_on_one_page) ... 'blank.pdf': expected=''; actual=''
+ok
+test_multiple_pages_preserve_order_and_join_split_words (test_pdf2text.Pdf2TextTests.test_multiple_pages_preserve_order_and_join_split_words) ... 'chapter.pdf': expected='Argument.\n'; actual='Argument.\n'
+ok
+test_one_page (test_pdf2text.Pdf2TextTests.test_one_page) ... 'single.pdf': expected='Hello'; actual='Hello'
+ok
+test_renderer_failure_is_propagated_before_any_page_io (test_pdf2text.Pdf2TextTests.test_renderer_failure_is_propagated_before_any_page_io) ... 'missing.pdf': expected=OSError('missing.pdf'); actual=OSError('missing.pdf')
+ok
+test_renderer_returning_no_pages (test_pdf2text.Pdf2TextTests.test_renderer_returning_no_pages) ... 'no-pages.pdf': expected=''; actual=''
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
