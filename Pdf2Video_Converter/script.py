@@ -10,6 +10,13 @@ import os
 
 
 def pdf2text(PDF_file):
+    """Return OCR text for a PDF path accepted by the renderer.
+
+    Read pages in order at 500 DPI and remove hyphen-newline pairs.
+    Empty OCR or no rendered pages yields an empty string. Conversion
+    failures propagate from the renderer. Use a writable working directory
+    with no existing page_N.jpg files; generated images are deleted on success.
+    """
 
     # Getting all pages of Pdf
     pages = convert_from_path(PDF_file, 500)
