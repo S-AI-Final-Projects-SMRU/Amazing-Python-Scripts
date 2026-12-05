@@ -1,0 +1,68 @@
+Python 3.15.2 in a virtual environment (standard-library unittest)
+Command: python3 work/R29-T010/check.py
+Protected condition: player water beats computer gun. Flipping the roles
+in the winning condition reverses both results. The tie still returns None.
+
+Original (exit 0)
+Snake-Water Game.py source preconditions:
+Line 8: computer choice comes first, then player choice.
+Lines 9–10: equal choices return None.
+Lines 11–18: player wins return True, all remaining pairs return False.
+Line 23: snake is the first valid choice, followed by water and gun.
+Lines 25–37: startup needs controlled randomness, input, and output.
+Command: python -B -u -m unittest discover -s Snake-Water-Game -p test_game.py -v
+test_first_choice_tie_returns_none (test_game.GameTests.test_first_choice_tie_returns_none) ... inputs=[('snake', 'snake'), ('snake', 'snake')] expected=[None, None] actual=[None, None]
+ok
+test_reversing_players_changes_win_to_loss (test_game.GameTests.test_reversing_players_changes_win_to_loss) ... inputs=[('water', 'gun'), ('water', 'gun')] expected=[False, False] actual=[False, False]
+ok
+test_water_beats_gun_in_player_position (test_game.GameTests.test_water_beats_gun_in_player_position) ... inputs=[('gun', 'water'), ('gun', 'water')] expected=[True, True] actual=[True, True]
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.012s
+
+OK
+
+Temporary role-swap mutant (exit 1)
+Snake-Water Game.py source preconditions:
+Line 8: computer choice comes first, then player choice.
+Lines 9–10: equal choices return None.
+Lines 11–18: player wins return True, all remaining pairs return False.
+Line 23: snake is the first valid choice, followed by water and gun.
+Lines 25–37: startup needs controlled randomness, input, and output.
+Command: python -B -u -m unittest discover -s Snake-Water-Game -p test_game.py -v
+test_first_choice_tie_returns_none (test_game.GameTests.test_first_choice_tie_returns_none) ... inputs=[('snake', 'snake'), ('snake', 'snake')] expected=[None, None] actual=[None, None]
+ok
+test_reversing_players_changes_win_to_loss (test_game.GameTests.test_reversing_players_changes_win_to_loss) ... inputs=[('water', 'gun'), ('water', 'gun')] expected=[False, False] actual=[True, True]
+FAIL
+test_water_beats_gun_in_player_position (test_game.GameTests.test_water_beats_gun_in_player_position) ... inputs=[('gun', 'water'), ('gun', 'water')] expected=[True, True] actual=[False, False]
+FAIL
+
+======================================================================
+FAIL: test_reversing_players_changes_win_to_loss (test_game.GameTests.test_reversing_players_changes_win_to_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/08/sls580z91bb32_f50xjdg94c0000gn/T/tmp4pvo3pz0/Snake-Water-Game/test_game.py", line 47, in test_reversing_players_changes_win_to_loss
+    self.check_round("water", "gun", False)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/08/sls580z91bb32_f50xjdg94c0000gn/T/tmp4pvo3pz0/Snake-Water-Game/test_game.py", line 35, in check_round
+    self.assertIs(result, expected)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: True is not False
+
+======================================================================
+FAIL: test_water_beats_gun_in_player_position (test_game.GameTests.test_water_beats_gun_in_player_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/08/sls580z91bb32_f50xjdg94c0000gn/T/tmp4pvo3pz0/Snake-Water-Game/test_game.py", line 44, in test_water_beats_gun_in_player_position
+    self.check_round("gun", "water", True)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/08/sls580z91bb32_f50xjdg94c0000gn/T/tmp4pvo3pz0/Snake-Water-Game/test_game.py", line 35, in check_round
+    self.assertIs(result, expected)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: False is not True
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.013s
+
+FAILED (failures=2)
