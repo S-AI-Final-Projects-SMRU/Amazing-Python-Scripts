@@ -15,13 +15,16 @@ headers = {
 }
 
 
-def animate():
+def animate(*, sleep=None):
+    """Draw until done, with an optional replacement for the frame delay."""
+    if sleep is None:
+        sleep = time.sleep
     for c in itertools.cycle(['|', '/', '-', '\\']):
         if done:
             break
         sys.stdout.write('\r' + c)
         sys.stdout.flush()
-        time.sleep(0.1)
+        sleep(0.1)
 
     # Clear the console output
     sys.stdout.write('\r')
