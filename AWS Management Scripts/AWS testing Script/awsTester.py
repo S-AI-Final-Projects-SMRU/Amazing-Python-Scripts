@@ -19,10 +19,11 @@ def test_create_ec2(aws_client):
     instances = aws_client.describe_instances()['Reservations'][0]['Instances']
     for i in instances:
         print(i)
-    if len(instances) == count:
-        return "ec2 created successfully Insatnce ID = " + instances[0]['InstanceId'] + ""
-    else:
+    if len(instances) != count:
         return "ec2 not created "
+
+    first_instance_id = instances[0]['InstanceId']
+    return "ec2 created successfully Insatnce ID = " + first_instance_id
 
 
 @mock_s3
