@@ -1,0 +1,124 @@
+Python 3.15.2
+Virtual environment; standard-library unittest. No live network, terminal, or delays.
+Command: python3 work/R29-T005/check.py
+
+Baseline
+AI Chat Bot/main.py baseline lines
+18–21: no arguments; done=True stops before any frame.
+19–24: cycle four frames in order; write, flush, then sleep 0.1 seconds.
+26–28: clear and flush terminal output on stopping; no return value.
+8–15 and 31–34: headers, payload and network belong to ask(), outside animate().
+48–55: the main thread controls the stop flag.
+Command: python3 -B -u -m unittest discover -s "AI Chat Bot" -p test_animate.py -v
+test_already_stopped_only_clears_terminal (test_animate.AnimateTests.test_already_stopped_only_clears_terminal) ... frames=0 injected=False expected=[call.write('\r'), call.flush()] actual=[call.write('\r'), call.flush()] sleep_calls=[] result=None
+ok
+test_ordinary_run_repeats_in_fresh_state_and_after_stopped_run (test_animate.AnimateTests.test_ordinary_run_repeats_in_fresh_state_and_after_stopped_run) ... frames=5 injected=False expected=[call.write('\r|'), call.flush(), call.write('\r/'), call.flush(), call.write('\r-'), call.flush(), call.write('\r\\'), call.flush(), call.write('\r|'), call.flush(), call.write('\r'), call.flush()] actual=[call.write('\r|'),
+ call.flush(),
+ call.write('\r/'),
+ call.flush(),
+ call.write('\r-'),
+ call.flush(),
+ call.write('\r\\'),
+ call.flush(),
+ call.write('\r|'),
+ call.flush(),
+ call.write('\r'),
+ call.flush()] sleep_calls=[0.1, 0.1, 0.1, 0.1, 0.1] result=None
+frames=5 injected=False expected=[call.write('\r|'), call.flush(), call.write('\r/'), call.flush(), call.write('\r-'), call.flush(), call.write('\r\\'), call.flush(), call.write('\r|'), call.flush(), call.write('\r'), call.flush()] actual=[call.write('\r|'),
+ call.flush(),
+ call.write('\r/'),
+ call.flush(),
+ call.write('\r-'),
+ call.flush(),
+ call.write('\r\\'),
+ call.flush(),
+ call.write('\r|'),
+ call.flush(),
+ call.write('\r'),
+ call.flush()] sleep_calls=[0.1, 0.1, 0.1, 0.1, 0.1] result=None
+frames=0 injected=False expected=[call.write('\r'), call.flush()] actual=[call.write('\r'), call.flush()] sleep_calls=[] result=None
+frames=5 injected=False expected=[call.write('\r|'), call.flush(), call.write('\r/'), call.flush(), call.write('\r-'), call.flush(), call.write('\r\\'), call.flush(), call.write('\r|'), call.flush(), call.write('\r'), call.flush()] actual=[call.write('\r|'),
+ call.flush(),
+ call.write('\r/'),
+ call.flush(),
+ call.write('\r-'),
+ call.flush(),
+ call.write('\r\\'),
+ call.flush(),
+ call.write('\r|'),
+ call.flush(),
+ call.write('\r'),
+ call.flush()] sleep_calls=[0.1, 0.1, 0.1, 0.1, 0.1] result=None
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+OK
+
+After adding the optional delay hook
+AI Chat Bot/main.py baseline lines
+18–21: no arguments; done=True stops before any frame.
+19–24: cycle four frames in order; write, flush, then sleep 0.1 seconds.
+26–28: clear and flush terminal output on stopping; no return value.
+8–15 and 31–34: headers, payload and network belong to ask(), outside animate().
+48–55: the main thread controls the stop flag.
+Command: python3 -B -u -m unittest discover -s "AI Chat Bot" -p test_animate.py -v
+test_already_stopped_only_clears_terminal (test_animate.AnimateTests.test_already_stopped_only_clears_terminal) ... frames=0 injected=False expected=[call.write('\r'), call.flush()] actual=[call.write('\r'), call.flush()] sleep_calls=[] result=None
+ok
+test_injected_delay_preserves_output_and_stop_behavior (test_animate.AnimateTests.test_injected_delay_preserves_output_and_stop_behavior) ... frames=5 injected=True expected=[call.write('\r|'), call.flush(), call.write('\r/'), call.flush(), call.write('\r-'), call.flush(), call.write('\r\\'), call.flush(), call.write('\r|'), call.flush(), call.write('\r'), call.flush()] actual=[call.write('\r|'),
+ call.flush(),
+ call.write('\r/'),
+ call.flush(),
+ call.write('\r-'),
+ call.flush(),
+ call.write('\r\\'),
+ call.flush(),
+ call.write('\r|'),
+ call.flush(),
+ call.write('\r'),
+ call.flush()] sleep_calls=[0.1, 0.1, 0.1, 0.1, 0.1] result=None
+ok
+test_ordinary_run_repeats_in_fresh_state_and_after_stopped_run (test_animate.AnimateTests.test_ordinary_run_repeats_in_fresh_state_and_after_stopped_run) ... frames=5 injected=False expected=[call.write('\r|'), call.flush(), call.write('\r/'), call.flush(), call.write('\r-'), call.flush(), call.write('\r\\'), call.flush(), call.write('\r|'), call.flush(), call.write('\r'), call.flush()] actual=[call.write('\r|'),
+ call.flush(),
+ call.write('\r/'),
+ call.flush(),
+ call.write('\r-'),
+ call.flush(),
+ call.write('\r\\'),
+ call.flush(),
+ call.write('\r|'),
+ call.flush(),
+ call.write('\r'),
+ call.flush()] sleep_calls=[0.1, 0.1, 0.1, 0.1, 0.1] result=None
+frames=5 injected=False expected=[call.write('\r|'), call.flush(), call.write('\r/'), call.flush(), call.write('\r-'), call.flush(), call.write('\r\\'), call.flush(), call.write('\r|'), call.flush(), call.write('\r'), call.flush()] actual=[call.write('\r|'),
+ call.flush(),
+ call.write('\r/'),
+ call.flush(),
+ call.write('\r-'),
+ call.flush(),
+ call.write('\r\\'),
+ call.flush(),
+ call.write('\r|'),
+ call.flush(),
+ call.write('\r'),
+ call.flush()] sleep_calls=[0.1, 0.1, 0.1, 0.1, 0.1] result=None
+frames=0 injected=False expected=[call.write('\r'), call.flush()] actual=[call.write('\r'), call.flush()] sleep_calls=[] result=None
+frames=5 injected=False expected=[call.write('\r|'), call.flush(), call.write('\r/'), call.flush(), call.write('\r-'), call.flush(), call.write('\r\\'), call.flush(), call.write('\r|'), call.flush(), call.write('\r'), call.flush()] actual=[call.write('\r|'),
+ call.flush(),
+ call.write('\r/'),
+ call.flush(),
+ call.write('\r-'),
+ call.flush(),
+ call.write('\r\\'),
+ call.flush(),
+ call.write('\r|'),
+ call.flush(),
+ call.write('\r'),
+ call.flush()] sleep_calls=[0.1, 0.1, 0.1, 0.1, 0.1] result=None
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK
