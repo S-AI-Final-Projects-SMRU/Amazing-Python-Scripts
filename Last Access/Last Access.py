@@ -5,6 +5,7 @@ from os.path import isfile, join
 print("ENTER THE PATH TO FOLDER")
 path = input()
 files_list = [f for f in listdir(path) if isfile(join(path, f))]
+# Report each regular file in directory listing order, followed by its local access time.
 for k in files_list:
     print(k)
     access_time = os.path.getatime(path + "\\" + k)
