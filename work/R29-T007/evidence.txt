@@ -1,0 +1,61 @@
+Python 3.15.2
+
+Virtual environment with offline fixtures.
+Command: python3 work/R29-T007/check.py
+
+Baseline
+amazonprice.py baseline lines 19–24: startup uses the entered User-Agent in the product request.
+Lines 29–32: the phone and title form a scheduling call using the current hour and incremented minute. The function returns None.
+Choose minutes below 59 so the increment stays within the current hour.
+Command: python3 -B -u -m unittest discover -s Amazon-Price-Tracker -p test_message_sending.py -v
+test_one_character_title (test_message_sending.MessageSendingTests.test_one_character_title) ... time=00:00 title='X' expected=('+12025550123', 'Price of X is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 0, 1) actual=('+12025550123', 'Price of X is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 0, 1) return=None
+ok
+test_ordinary_title (test_message_sending.MessageSendingTests.test_ordinary_title) ... time=09:30 title='USB Cable' expected=('+12025550123', 'Price of USB Cable is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 9, 31) actual=('+12025550123', 'Price of USB Cable is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 9, 31) return=None
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.029s
+
+OK
+
+Final
+amazonprice.py baseline lines 19–24: startup uses the entered User-Agent in the product request.
+Lines 29–32: the phone and title form a scheduling call using the current hour and incremented minute. The function returns None.
+Choose minutes below 59 so the increment stays within the current hour.
+Command: python3 -B -u -m unittest discover -s Amazon-Price-Tracker -p test_message_sending.py -v
+test_docstring_example (test_message_sending.MessageSendingTests.test_docstring_example) ... Trying:
+    from unittest.mock import patch
+Expecting nothing
+ok
+Trying:
+    with patch("amazonprice.datetime") as clock, patch("amazonprice.pywhatkit") as sender:
+        clock.datetime.now.return_value.hour = 9
+        clock.datetime.now.return_value.minute = 30
+        message_sending("+12025550123", "USB Cable")
+        phone, message, hour, minute = sender.sendwhatmsg.call_args.args
+        print(phone, hour, minute)
+        print(message.strip())
+Expecting:
+    +12025550123 9 31
+    Price of USB Cable is fallen below the threshold amount. Click on the link below to buy the product!!!
+ok
+3 items had no tests:
+    amazonprice
+    amazonprice.check_price
+    amazonprice.mail_sending
+1 item passed all tests:
+   2 tests in amazonprice.message_sending
+2 tests in 4 items.
+2 passed.
+Test passed.
+Docstring example matched the documented phone, time and alert text.
+ok
+test_one_character_title (test_message_sending.MessageSendingTests.test_one_character_title) ... time=00:00 title='X' expected=('+12025550123', 'Price of X is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 0, 1) actual=('+12025550123', 'Price of X is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 0, 1) return=None
+ok
+test_ordinary_title (test_message_sending.MessageSendingTests.test_ordinary_title) ... time=09:30 title='USB Cable' expected=('+12025550123', 'Price of USB Cable is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 9, 31) actual=('+12025550123', 'Price of USB Cable is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n', 9, 31) return=None
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.053s
+
+OK
