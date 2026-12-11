@@ -1,6 +1,9 @@
 ## Aws Script for testing using moto (a AWS testing framework )
 
-This python script automatically generates a set of EC2 machine's with any demo ami Id that could be used in case of testing.
+The EC2 test requests 100 instances with the demo AMI `ami-123` in Moto.
+It prints the instances from the first reservation in response order.
+The report includes the first instance ID when the count is exactly 100.
+A different count produces the failure message.
 
 ## Installation
 
