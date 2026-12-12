@@ -1,0 +1,72 @@
+Python 3.15.2
+
+Command: python3 work/R29-T009/check.py (virtual environment)
+Each timing includes only the function call with an in-memory output sink.
+Fixture generation, imports and correctness checks are outside the timed interval.
+Timing is descriptive and has no pass threshold.
+
+Baseline
+Speak_Like_yoda.py baseline lines 9 and 12–15: input is a string, including empty; normalize case, remove punctuation except apostrophes, then split.
+Lines 16–19: shuffle the local list, join it, capitalize and print.
+Lines 22–25: interactive I/O is only under the main guard.
+Command: python3 -B -u -m unittest discover -s Speak-like-Yoda -p test_speak_like_yoda.py -v
+test_case_punctuation_apostrophe_and_word_order (test_speak_like_yoda.SpeakLikeYodaTests.test_case_punctuation_apostrophe_and_word_order) ... input="Hello, I'm HERE!" expected="\nYour Yodenglish sentence: \nHere i'm hello\n" actual="\nYour Yodenglish sentence: \nHere i'm hello\n" return=None
+ok
+test_empty_string (test_speak_like_yoda.SpeakLikeYodaTests.test_empty_string) ... input='' expected='\nYour Yodenglish sentence: \n\n' actual='\nYour Yodenglish sentence: \n\n' return=None
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+words=256 characters=1734 seed=29009 expected={'friend': 63, 'hello': 71, "i'm": 60, 'there': 62} actual={'friend': 63, 'hello': 71, "i'm": 60, 'there': 62} return=None
+words=256 characters=1733 seed=29010 expected={'friend': 68, 'hello': 68, "i'm": 63, 'there': 57} actual={'friend': 68, 'hello': 68, "i'm": 63, 'there': 57} return=None
+words=256 characters=1708 seed=29011 expected={'friend': 53, 'hello': 56, "i'm": 68, 'there': 79} actual={'friend': 53, 'hello': 56, "i'm": 68, 'there': 79} return=None
+words=256 characters=1733 seed=29012 expected={'friend': 66, 'hello': 56, "i'm": 62, 'there': 72} actual={'friend': 66, 'hello': 56, "i'm": 62, 'there': 72} return=None
+words=256 characters=1725 seed=29013 expected={'friend': 66, 'hello': 56, "i'm": 66, 'there': 68} actual={'friend': 66, 'hello': 56, "i'm": 66, 'there': 68} return=None
+words=256: median=83.3 us, range=82.7–105.6 us
+words=2048 characters=13757 seed=29009 expected={'friend': 500, 'hello': 502, "i'm": 539, 'there': 507} actual={'friend': 500, 'hello': 502, "i'm": 539, 'there': 507} return=None
+words=2048 characters=13814 seed=29010 expected={'friend': 521, 'hello': 529, "i'm": 521, 'there': 477} actual={'friend': 521, 'hello': 529, "i'm": 521, 'there': 477} return=None
+words=2048 characters=13818 seed=29011 expected={'friend': 523, 'hello': 497, "i'm": 520, 'there': 508} actual={'friend': 523, 'hello': 497, "i'm": 520, 'there': 508} return=None
+words=2048 characters=13836 seed=29012 expected={'friend': 529, 'hello': 503, "i'm": 514, 'there': 502} actual={'friend': 529, 'hello': 503, "i'm": 514, 'there': 502} return=None
+words=2048 characters=13798 seed=29013 expected={'friend': 523, 'hello': 503, "i'm": 530, 'there': 492} actual={'friend': 523, 'hello': 503, "i'm": 530, 'there': 492} return=None
+words=2048: median=701.3 us, range=662.8–881.2 us
+words=16384 characters=110285 seed=29009 expected={'friend': 4006, 'hello': 4087, "i'm": 4204, 'there': 4087} actual={'friend': 4006, 'hello': 4087, "i'm": 4204, 'there': 4087} return=None
+words=16384 characters=110608 seed=29010 expected={'friend': 4125, 'hello': 4130, "i'm": 4102, 'there': 4027} actual={'friend': 4125, 'hello': 4130, "i'm": 4102, 'there': 4027} return=None
+words=16384 characters=110526 seed=29011 expected={'friend': 4073, 'hello': 4061, "i'm": 4117, 'there': 4133} actual={'friend': 4073, 'hello': 4061, "i'm": 4117, 'there': 4133} return=None
+words=16384 characters=110622 seed=29012 expected={'friend': 4097, 'hello': 4045, "i'm": 4081, 'there': 4161} actual={'friend': 4097, 'hello': 4045, "i'm": 4081, 'there': 4161} return=None
+words=16384 characters=110440 seed=29013 expected={'friend': 4099, 'hello': 4080, "i'm": 4173, 'there': 4032} actual={'friend': 4099, 'hello': 4080, "i'm": 4173, 'there': 4032} return=None
+words=16384: median=5645.3 us, range=5580.9–5849.4 us
+
+After documenting the complexity
+Speak_Like_yoda.py baseline lines 9 and 12–15: input is a string, including empty; normalize case, remove punctuation except apostrophes, then split.
+Lines 16–19: shuffle the local list, join it, capitalize and print.
+Lines 22–25: interactive I/O is only under the main guard.
+Command: python3 -B -u -m unittest discover -s Speak-like-Yoda -p test_speak_like_yoda.py -v
+test_case_punctuation_apostrophe_and_word_order (test_speak_like_yoda.SpeakLikeYodaTests.test_case_punctuation_apostrophe_and_word_order) ... input="Hello, I'm HERE!" expected="\nYour Yodenglish sentence: \nHere i'm hello\n" actual="\nYour Yodenglish sentence: \nHere i'm hello\n" return=None
+ok
+test_empty_string (test_speak_like_yoda.SpeakLikeYodaTests.test_empty_string) ... input='' expected='\nYour Yodenglish sentence: \n\n' actual='\nYour Yodenglish sentence: \n\n' return=None
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+OK
+words=256 characters=1734 seed=29009 expected={'friend': 63, 'hello': 71, "i'm": 60, 'there': 62} actual={'friend': 63, 'hello': 71, "i'm": 60, 'there': 62} return=None
+words=256 characters=1733 seed=29010 expected={'friend': 68, 'hello': 68, "i'm": 63, 'there': 57} actual={'friend': 68, 'hello': 68, "i'm": 63, 'there': 57} return=None
+words=256 characters=1708 seed=29011 expected={'friend': 53, 'hello': 56, "i'm": 68, 'there': 79} actual={'friend': 53, 'hello': 56, "i'm": 68, 'there': 79} return=None
+words=256 characters=1733 seed=29012 expected={'friend': 66, 'hello': 56, "i'm": 62, 'there': 72} actual={'friend': 66, 'hello': 56, "i'm": 62, 'there': 72} return=None
+words=256 characters=1725 seed=29013 expected={'friend': 66, 'hello': 56, "i'm": 66, 'there': 68} actual={'friend': 66, 'hello': 56, "i'm": 66, 'there': 68} return=None
+words=256: median=90.2 us, range=84.2–107.5 us
+words=2048 characters=13757 seed=29009 expected={'friend': 500, 'hello': 502, "i'm": 539, 'there': 507} actual={'friend': 500, 'hello': 502, "i'm": 539, 'there': 507} return=None
+words=2048 characters=13814 seed=29010 expected={'friend': 521, 'hello': 529, "i'm": 521, 'there': 477} actual={'friend': 521, 'hello': 529, "i'm": 521, 'there': 477} return=None
+words=2048 characters=13818 seed=29011 expected={'friend': 523, 'hello': 497, "i'm": 520, 'there': 508} actual={'friend': 523, 'hello': 497, "i'm": 520, 'there': 508} return=None
+words=2048 characters=13836 seed=29012 expected={'friend': 529, 'hello': 503, "i'm": 514, 'there': 502} actual={'friend': 529, 'hello': 503, "i'm": 514, 'there': 502} return=None
+words=2048 characters=13798 seed=29013 expected={'friend': 523, 'hello': 503, "i'm": 530, 'there': 492} actual={'friend': 523, 'hello': 503, "i'm": 530, 'there': 492} return=None
+words=2048: median=664.5 us, range=645.0–808.3 us
+words=16384 characters=110285 seed=29009 expected={'friend': 4006, 'hello': 4087, "i'm": 4204, 'there': 4087} actual={'friend': 4006, 'hello': 4087, "i'm": 4204, 'there': 4087} return=None
+words=16384 characters=110608 seed=29010 expected={'friend': 4125, 'hello': 4130, "i'm": 4102, 'there': 4027} actual={'friend': 4125, 'hello': 4130, "i'm": 4102, 'there': 4027} return=None
+words=16384 characters=110526 seed=29011 expected={'friend': 4073, 'hello': 4061, "i'm": 4117, 'there': 4133} actual={'friend': 4073, 'hello': 4061, "i'm": 4117, 'there': 4133} return=None
+words=16384 characters=110622 seed=29012 expected={'friend': 4097, 'hello': 4045, "i'm": 4081, 'there': 4161} actual={'friend': 4097, 'hello': 4045, "i'm": 4081, 'there': 4161} return=None
+words=16384 characters=110440 seed=29013 expected={'friend': 4099, 'hello': 4080, "i'm": 4173, 'there': 4032} actual={'friend': 4099, 'hello': 4080, "i'm": 4173, 'there': 4032} return=None
+words=16384: median=5764.4 us, range=5693.0–5847.8 us

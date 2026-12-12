@@ -7,7 +7,10 @@ def speak_like_yoda(sentence):
     Translate the input sentence into Yoda-speak.
 
     :param sentence: input string
-    :return: translation to Yoda-speak
+    :return: None; prints the shuffled translation
+
+    Worst-case time and auxiliary space are O(n) for n input characters.
+    The punctuation set is fixed, and the word count is bounded by n.
     """
     sentence = sentence.lower()
     for p in string.punctuation.replace("'", ''):
