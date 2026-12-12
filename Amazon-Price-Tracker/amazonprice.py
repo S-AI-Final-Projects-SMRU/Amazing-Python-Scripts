@@ -15,18 +15,23 @@ import datetime
 # https://www.amazon.in/Apple-Original-MMTN2ZM-Lightning-Connector/dp/B01M1EEPOB/ref=sr_1_1?crid=XFITOYOGI999&keywords=airpods+apple&qid=1685422019&s=electronics&sprefix=airpods+appl%2Celectronics%2C458&sr=1-1
 # "
 
-# get your browser information by searching "my user agent"
-user_agent = input("Enter your User-Agent string here\n")
-headers = {"User-Agent": f'{user_agent}'}
-Url = input("Drop the Url of product you wish to buy...!\n")
-
-page = requests.get(Url, headers=headers)
-soup = BeautifulSoup(page.content, "html.parser")
-
-# print(soup)
-
-
 def message_sending(phone_number, title):
+    """Schedule a WhatsApp price alert for the next minute in the current hour.
+
+    Use a minute below 59. The function keeps the hour unchanged and
+    increments the minute before passing the alert to the sender.
+
+    >>> from unittest.mock import patch
+    >>> with patch("amazonprice.datetime") as clock, patch("amazonprice.pywhatkit") as sender:
+    ...     clock.datetime.now.return_value.hour = 9
+    ...     clock.datetime.now.return_value.minute = 30
+    ...     message_sending("+12025550123", "USB Cable")
+    ...     phone, message, hour, minute = sender.sendwhatmsg.call_args.args
+    ...     print(phone, hour, minute)
+    ...     print(message.strip())
+    +12025550123 9 31
+    Price of USB Cable is fallen below the threshold amount. Click on the link below to buy the product!!!
+    """
     now = datetime.datetime.now()
     message = f"Price of {title} is fallen below the threshold amount. Click on the link below to buy the product!!!\n\n"
     pywhatkit.sendwhatmsg(phone_number, message, now.hour, now.minute + 1)
@@ -76,7 +81,16 @@ def check_price():
         pass
 
 
-while 1:
-    check_price()
-    # checks at an interval of 2 hours
-    time.sleep(7200.00)
+if __name__ == "__main__":
+    # get your browser information by searching "my user agent"
+    user_agent = input("Enter your User-Agent string here\n")
+    headers = {"User-Agent": f'{user_agent}'}
+    Url = input("Drop the Url of product you wish to buy...!\n")
+
+    page = requests.get(Url, headers=headers)
+    soup = BeautifulSoup(page.content, "html.parser")
+
+    while 1:
+        check_price()
+        # checks at an interval of 2 hours
+        time.sleep(7200.00)
