@@ -8,6 +8,7 @@ import database
 
 # creating a function to return date and time
 def getdate():
+    """Return the current local datetime, propagating any clock error."""
     return datetime.datetime.now()
 
 

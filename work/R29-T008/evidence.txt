@@ -1,0 +1,38 @@
+Python 3.15.2
+
+Virtual environment, standard-library unittest with mocked Tk and database.
+Command: python3 work/R29-T008/check.py
+
+Baseline
+Health_Log_Book/main.py baseline lines
+10–11: getdate takes no arguments and directly returns datetime.datetime.now(). A clock exception exits at the same call because the wrapper has no fallback.
+15–17 and 137–180: database and Tk startup are mocked.
+65 and 107: Treeview columns belong to display functions outside the clock wrapper.
+Command: python3 -B -u -m unittest discover -s Health_Log_Book -p test_getdate.py -v
+test_clock_failure_propagates_and_next_call_succeeds (test_getdate.GetDateTests.test_clock_failure_propagates_and_next_call_succeeds) ... getdate() with failing clock: expected=OSError('fixture clock unavailable'); actual=OSError('fixture clock unavailable')
+getdate() after failure: expected=datetime.datetime(2026, 12, 12, 14, 35, 26); actual=datetime.datetime(2026, 12, 12, 14, 35, 26)
+ok
+test_no_argument_call_returns_midnight (test_getdate.GetDateTests.test_no_argument_call_returns_midnight) ... getdate() at midnight: expected=datetime.datetime(2026, 12, 12, 0, 0); actual=datetime.datetime(2026, 12, 12, 0, 0)
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.005s
+
+OK
+
+After documenting the clock behavior
+Health_Log_Book/main.py baseline lines
+10–11: getdate takes no arguments and directly returns datetime.datetime.now(). A clock exception exits at the same call because the wrapper has no fallback.
+15–17 and 137–180: database and Tk startup are mocked.
+65 and 107: Treeview columns belong to display functions outside the clock wrapper.
+Command: python3 -B -u -m unittest discover -s Health_Log_Book -p test_getdate.py -v
+test_clock_failure_propagates_and_next_call_succeeds (test_getdate.GetDateTests.test_clock_failure_propagates_and_next_call_succeeds) ... getdate() with failing clock: expected=OSError('fixture clock unavailable'); actual=OSError('fixture clock unavailable')
+getdate() after failure: expected=datetime.datetime(2026, 12, 12, 14, 35, 26); actual=datetime.datetime(2026, 12, 12, 14, 35, 26)
+ok
+test_no_argument_call_returns_midnight (test_getdate.GetDateTests.test_no_argument_call_returns_midnight) ... getdate() at midnight: expected=datetime.datetime(2026, 12, 12, 0, 0); actual=datetime.datetime(2026, 12, 12, 0, 0)
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.007s
+
+OK
